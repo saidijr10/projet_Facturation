@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Factures</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tous_style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Liste des Factures</h1>
+        <table>
+            <tr>
+                <th>Créé par</th>
+                <th>Numéro de Facture</th>
+                <th>Date de Facture</th>
+                <th>Client</th>
+                <th>Montant Total HT</th>
+                <th>Montant TTC</th>
+                <th>État</th>
+            </tr>
+            {% for facture in factures %}
+            <tr>
+                <td>{{ facture.user.nom }} {{ facture.user.role.name }}</td>
+                <td>{{ facture.num_facture }}</td>
+                <td>{{ facture.date_facture.strftime('%d-%m-%Y') }}</td>
+                <td>{{ facture.client.nom_entreprise }}</td>
+                <td>{{ facture.montant_total_ht }} DH</td>
+                <td>{{ facture.montant_total_ttc }} DH</td>
+                <td>
+                    {% if facture.payee %}
+                        <span class="status-payee">Payée</span>
+                    {% else %}
+                        <span class="status-non-payee">Non Payée</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% endwith %}
+
+        <div>
+            {% if current_user.role.name == 'admin' %}
+            <!-- Liens pour l'administrateur -->
+            <a href="{{ url_for('ajout_facture') }}">Créer une Facture</a>
+            <br><br>
+            <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+            {% elif current_user.role.name == 'agent_facturation' %}
+            <!-- Liens pour l'agent de facturation -->
+            <a href="{{ url_for('ajout_facture') }}">Créer une Facture</a>
+            <br><br>
+            <a href="{{ url_for('accueil_agent') }}">Retour à la Page d'Accueil</a>
+            {% endif %}
+        </div>
+
+        <div class="pagination">
+            {% if factures.has_prev %}
+                <a href="{{ url_for(request.endpoint, page=factures.prev_num) }}">Précédent</a>
+            {% endif %}
+            {% for num in factures.iter_pages() %}
+                {% if num %}
+                    {% if num != factures.page %}
+                        <a href="{{ url_for(request.endpoint, page=num) }}">{{ num }}</a>
+                    {% else %}
+                        <span>{{ num }}</span>
+                    {% endif %}
+                {% else %}
+                    <span>...</span>
+                {% endif %}
+            {% endfor %}
+            {% if factures.has_next %}
+                <a href="{{ url_for(request.endpoint, page=factures.next_num) }}">Suivant</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

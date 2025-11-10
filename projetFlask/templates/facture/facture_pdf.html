@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la Facture {{ facture.num_facture }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            position: relative; /* Ajout d'une position relative pour le corps */
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            text-align: left;
+            color: #333;
+            margin: 0;
+        }
+        .date-facture {
+            font-size: 14px;
+            text-align: right;
+        }
+        .info-client {
+            margin-bottom: 20px;
+        }
+        .info-client p {
+            margin: 5px 0;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        .table th {
+            background-color: #f2f2f2;
+        }
+        .total {
+            margin-top: 20px;
+            text-align: right;
+            font-weight: bold;
+        }
+        .montant-en-lettres {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Détails de la Facture {{ facture.num_facture }}</h1>
+        <div class="date-facture">
+            <p><strong>Date de la Facture :</strong> {{ facture.date_facture.strftime('%d-%m-%Y') }}</p>
+        </div>
+    </div>
+
+    <div class="info-client">
+        <h2>Informations Client</h2>
+        <p><strong>Nom de l'entreprise :</strong> {{ facture.client.nom_entreprise }}</p>
+        <p><strong>SIRET :</strong> {{ facture.client.siret }}</p>
+        <p><strong>Adresse :</strong> {{ facture.client.adresse }}</p>
+        <!-- Ajoutez d'autres informations client si nécessaire -->
+    </div>
+
+    <h2>Prestations</h2>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Prestataire</th>
+                <th>Nombre de jours</th>
+                <th>Montant unitaire</th>
+                <th>Montant total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prestation in prestations %}
+            <tr>
+                <td>{{ prestation.presta.nom }} {{ prestation.presta.prenom }}</td>
+                <td>{{ prestation.nbr_jours }}</td>
+                <td>{{ prestation.presta.tjm }} DH</td>
+                <td>{{ prestation.montant }} DH</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p class="total">Montant total HT : {{ montant_total_ht }} DH</p>
+    <p class="total">Taxe (TVA 20%) : {{ montant_total_ht | float * 0.2 }} DH</p>
+    <p class="total">Montant TTC : {{ montant_total_ht | float * 1.2 }} DH</p>
+    <p>Arrêter la présente facture à la somme TTC de : {{ (montant_total_ht | float * 1.2) | montant_en_lettres }}</p>
+</body>
+</html>

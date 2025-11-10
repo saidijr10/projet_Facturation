@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='accueil.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="{{ url_for('static', filename='image/ac2i.png') }}" alt="ac2i Logo" class="logo">
+            <h1>page d'accueil</h1>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Déconnexion</a>
+        </header>
+
+        <div class="dashboard">
+            <div class="dashboard-card">
+                <h2>Ajouter un Prestataire</h2>
+                <p>Ajoutez de nouveaux prestataires pour gérer vos services.</p>
+                <a href="{{ url_for('ajout_presta') }}">Ajouter</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Ajouter un Client</h2>
+                <p>Ajoutez de nouveaux clients pour suivre vos factures.</p>
+                <a href="{{ url_for('ajout_client') }}">Ajouter</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Créer une Facture</h2>
+                <p>Créez des factures pour vos services ou produits.</p>
+                <a href="{{ url_for('ajout_facture') }}">Créer</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Voir toutes les Factures</h2>
+                <p>Consultez toutes les factures générées par vos services.</p>
+                <a href="{{ url_for('toutes_factures_agent') }}">Voir</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

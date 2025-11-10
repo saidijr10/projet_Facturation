@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la Facture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='detail_facture.css') }}">
+</head>
+<body>
+    <h1>Détails de la Facture</h1>
+    <div class="container">
+        
+        <div class="client-details">
+            <p><strong>Numéro de Facture :</strong> {{ facture.num_facture }}</p>
+            <p><strong>Date de Facture :</strong> {{ facture.date_facture.strftime('%d-%m-%Y') }}</p>
+            <p><strong>Client :</strong></p>
+            <ul>
+                <li><strong>Nom de l'entreprise :</strong> {{ facture.client.nom_entreprise }}</li>
+                <li><strong>SIRET :</strong> {{ facture.client.siret }}</li>
+                <li><strong>Adresse :</strong> {{ facture.client.adresse }}</li>
+            </ul>
+        </div>
+      
+        <div class="table-wrapper">
+            <h2>Prestataire</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Nombre de jours</th>
+                        <th>TJM</th>
+                        <th>Montant HT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for prestation in prestations %}
+                    <tr>
+                        <td>{{ prestation.presta.id_pres }}</td>
+                        <td>{{ prestation.presta.nom }}</td>
+                        <td>{{ prestation.presta.prenom }}</td>
+                        <td>{{ prestation.nbr_jours }} Jours</td>
+                        <td>{{ prestation.presta.tjm }} DH</td>
+                        <td>{{ prestation.montant }} DH</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="total-amounts">
+            <p><strong>Montant Total HT :</strong> {{ montant_total_ht }} DH</p>
+            <p><strong>Taxe (TVA 20%) :</strong> {{ montant_total_ht | float * 0.2 }} DH</p>
+            <p><strong>Montant TTC :</strong> {{ montant_total_ht | float * 1.2 }} DH</p>
+            <p>Arrêter la présente facture à la somme TTC de : {{ (montant_total_ht | float * 1.2) | montant_en_lettres }}</p>
+        </div>
+    
+        <div class="actions">
+            <a href="{{ url_for('facture_pdf', id=facture.id) }}" class="btn btn-primary">Télécharger en PDF</a>
+            {% if current_user.role.name == 'admin' %}
+    <!-- Liens pour l'administrateur -->
+    
+
+    <br><br>
+    <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+{% elif current_user.role.name == 'agent_facturation' %}
+    <!-- Liens pour l'agent de facturation -->
+    <br><br>
+    <a href="{{ url_for('accueil_agent') }}">Retour à la Page d'Accueil</a>
+{% endif %}
+        </div>
+
+    </div>
+</body>
+</html>

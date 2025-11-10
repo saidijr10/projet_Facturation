@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tous les Prestataires</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tous_style.css') }}">
+</head>
+<body>
+    <div class="pagination"></div>
+    <h1>Liste de tous les Prestataires</h1>
+    <table>
+        <tr>
+            <th>id_pres</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Date d'intégration</th>
+            <th>Email</th>
+            <th>TJM</th>
+            <th>Actif</th>
+            <th>Actions</th>
+        </tr>
+        {% for prestataire in prestataires %}
+        <tr>
+            <td>{{ prestataire.id_pres }}</td>
+            <td>{{ prestataire.nom }}</td>
+            <td>{{ prestataire.prenom }}</td>
+            <td>{{ prestataire.dateintegr.strftime('%d/%m/%Y') }}</td>
+            <td>{{ prestataire.email }}</td>
+            <td>{{ prestataire.tjm }}</td>
+            <td>
+                {% if prestataire.actif %}
+                    Actif
+                {% else %}
+                    Inactif
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('modifier_presta', id=prestataire.id_pres) }}">Modifier</a>
+                <br><br>
+                <a href="{{ url_for('supprimer_presta', id=prestataire.id_pres) }}">Supprimer</a>
+                <br><br>
+                <form action="{{ url_for('changer_etat_presta', id=prestataire.id) }}" method="post" style="display:inline;">
+                    {{ form.hidden_tag() }} <!-- CSRF token -->
+                    <button type="submit">
+                        {% if prestataire.actif %}
+                            Rendre inactif
+                        {% else %}
+                            Rendre actif
+                        {% endif %}
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+    <br>
+    {% if current_user.role.name == 'admin' %}
+    <!-- Liens pour l'administrateur -->
+    <a href="{{ url_for('ajout_client') }}">Ajouter un nouveau Client</a>
+    <br><br>
+    <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+{% elif current_user.role.name == 'agent_facturation' %}
+    <!-- Liens pour l'agent de facturation -->
+    <a href="{{ url_for('ajout_client') }}">Ajouter un nouveau Client</a>
+    <br><br>
+    <a href="{{ url_for('accueil_agent') }}">Retour à la Page d'Accueil</a>
+{% endif %}
+<br><br>
+{% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    <br><br>
+    <div class="pagination">
+        {% if prestataires.has_prev %}
+            <a href="{{ url_for(request.endpoint, page=prestataires.prev_num) }}">Précédent</a>
+        {% endif %}
+        {% for num in prestataires.iter_pages() %}
+            {% if num %}
+                {% if num != prestataires.page %}
+                    <a href="{{ url_for(request.endpoint, page=num) }}">{{ num }}</a>
+                {% else %}
+                    <span>{{ num }}</span>
+                {% endif %}
+            {% else %}
+                <span>...</span>
+            {% endif %}
+        {% endfor %}
+        {% if prestataires.has_next %}
+            <a href="{{ url_for(request.endpoint, page=prestataires.next_num) }}">Suivant</a>
+        {% endif %}
+    </div>
+</html>

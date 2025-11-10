@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tous les utilisateurs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tous_style.css') }}">
+</head>
+<body>
+    <h1>Liste de tous les utilisateurs</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Nom</th>
+            <th>Prenom</th>
+            <th>Rôle</th>
+            <th>Actions</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.id_user }}</td>
+            <td>{{ user.nom }}</td>
+            <td>{{ user.prenom }}</td>
+            <td>{{ user.role.name }}</td>  <!-- Remplacez 'nom_du_champ' par le nom du champ de votre modèle Role -->
+            <td>
+                <a href="{{ url_for('modifier_user', id=user.id) }}">Modifier</a><br><br>
+                <a href="{{ url_for('supprimer_user', id=user.id) }}">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <br>
+    <a href="{{ url_for('ajout_user') }}">Ajouter un nouvel Utilisateur</a>
+    <br><br>
+    <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+    <br><br>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+    <div class="pagination">
+        {% if users.has_prev %}
+        <a href="{{ url_for(request.endpoint, page=users.prev_num) }}">Précédent</a>
+        {% endif %}
+        {% for num in users.iter_pages() %}
+        {% if num %}
+        {% if num != users.page %}
+        <a href="{{ url_for(request.endpoint, page=num) }}">{{ num }}</a>
+        {% else %}
+        <span>{{ num }}</span>
+        {% endif %}
+        {% else %}
+        <span>...</span>
+        {% endif %}
+        {% endfor %}
+        {% if users.has_next %}
+        <a href="{{ url_for(request.endpoint, page=users.next_num) }}">Suivant</a>
+        {% endif %}
+    </div>
+</body>
+</html>

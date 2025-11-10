@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tous les rôles</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tous_style.css') }}">
+</head>
+<body>
+    <h1>Liste de tous les rôles</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nom du rôle</th>
+            <th>Actions</th>
+        </tr>
+        {% for role in roles.items %}
+        <tr>
+            <td>{{ role.id }}</td>
+            <td>{{ role.name }}</td>
+            <td>
+                <a href="{{ url_for('update_role', role_id=role.id) }}">Modifier</a><br><br>
+                <a href="{{ url_for('delete_role', role_id=role.id) }}">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('add_role') }}">Ajouter un nouveau rôle</a>
+    <br><br>
+    <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+    <br><br>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    <div class="pagination">
+        {% if roles.has_prev %}
+            <a href="{{ url_for(request.endpoint, page=roles.prev_num) }}">Précédent</a>
+        {% endif %}
+        {% for num in roles.iter_pages() %}
+            {% if num %}
+                {% if num != roles.page %}
+                    <a href="{{ url_for(request.endpoint, page=num) }}">{{ num }}</a>
+                {% else %}
+                    <span>{{ num }}</span>
+                {% endif %}
+            {% else %}
+                <span>...</span>
+            {% endif %}
+        {% endfor %}
+        {% if roles.has_next %}
+            <a href="{{ url_for(request.endpoint, page=roles.next_num) }}">Suivant</a>
+        {% endif %}
+    </div>
+</body>
+</html>

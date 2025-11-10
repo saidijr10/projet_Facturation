@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter Prestataires à la Facture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='facture_style.css') }}">
+</head>
+<body>
+    <h1>Ajouter Prestataires à la Facture</h1>
+    <form method="POST" action="{{ url_for('ajout_prestataires_facture') }}">
+        {{ form.hidden_tag() }}
+        {% for field in form.prestataires %}
+            <div>
+                {{ field.prestataire.label }}<br>
+                {{ field.prestataire() }}
+            </div>
+            <div>
+                {{ field.nbr_jours.label }}<br>
+                {{ field.nbr_jours() }}
+            </div>
+        {% endfor %}
+        <div>
+            {{ form.submit() }}
+        </div>
+    </form>
+</body>
+<br>
+{% if current_user.role.name == 'admin' %}
+    <!-- Liens pour l'administrateur -->
+    <a href="{{ url_for('ajout_presta') }}">Ajouter un nouveau prestataire</a>
+    <br><br>
+    <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+{% elif current_user.role.name == 'agent_facturation' %}
+    <!-- Liens pour l'agent de facturation -->
+    <a href="{{ url_for('ajout_presta') }}">Ajouter un nouveau prestataire</a>
+    <br><br>
+    <a href="{{ url_for('accueil_agent') }}">Retour à la Page d'Accueil</a>
+{% endif %}
+</html>

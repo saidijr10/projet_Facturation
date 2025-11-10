@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer Facture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='facture_style.css') }}">
+</head>
+<body>
+    <h1>Créer Facture</h1>
+    <form method="POST" action="{{ url_for('ajout_facture') }}">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.date_facture.label }}<br>
+            {{ form.date_facture() }}
+        </div>
+        <div>
+            {{ form.client.label }}<br>
+            {{ form.client() }}
+        </div>
+        <div>
+            {{ form.nombre_prestataires.label }}<br>
+            {{ form.nombre_prestataires() }}
+        </div>
+        <div>
+            {{ form.submit() }}
+        </div>
+    </form>
+</body>
+<br>
+{% if current_user.role.name == 'admin' %}
+    <!-- Liens pour l'administrateur -->
+    <a href="{{ url_for('ajout_client') }}">Ajouter un nouveau Client</a>
+    <br><br>
+    <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+{% elif current_user.role.name == 'agent_facturation' %}
+    <!-- Liens pour l'agent de facturation -->
+    <a href="{{ url_for('ajout_client') }}">Ajouter un nouveau Client</a>
+    <br><br>
+    <a href="{{ url_for('accueil_agent') }}">Retour à la Page d'Accueil</a>
+{% endif %}
+</html>

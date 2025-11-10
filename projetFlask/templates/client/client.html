@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un client</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Ajouter un client</h1>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.siret.label }}<br>
+            {{ form.siret(size=10) }}
+        </p>
+        <p>
+            {{ form.nom_entreprise.label }}<br>
+            {{ form.nom_entreprise(size=50) }}
+        </p>
+        <p>
+            {{ form.adresse.label }}<br>
+            {{ form.adresse(size=50) }}<br>
+            {% if form.adresse.errors %}
+                <ul>
+                {% for error in form.adresse.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        </p>
+        <p>
+            {{ form.submit() }}
+        </p>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% endwith %}
+    </form>
+    <br>
+    {% if current_user.role.name == 'admin' %}
+    <!-- Liens pour l'administrateur -->
+    <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+{% elif current_user.role.name == 'agent_facturation' %}
+    <!-- Liens pour l'agent de facturation -->
+    <a href="{{ url_for('accueil_agent') }}">Retour à la Page d'Accueil</a>
+{% endif %}
+
+</body>
+</html>

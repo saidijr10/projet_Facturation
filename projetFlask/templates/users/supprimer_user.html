@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supprimer un utilisateur</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='suppr_style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Supprimer l'utilisateur "{{ user.username }}"</h1>
+        <p>Êtes-vous sûr de vouloir supprimer cet utilisateur ? Cette action est irréversible.</p>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <p>
+                <!-- Ajoutez la classe delete pour styliser le bouton de suppression -->
+                <button type="submit" class="delete">
+                    Supprimer
+                </button>
+            </p>
+        </form>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% endwith %}
+        <a href="{{ url_for('tous_users') }}">Annuler et Retourner à la liste des Utilisateurs</a>
+        <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+    </div>
+</body>
+</html>

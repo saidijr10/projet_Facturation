@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supprimer Client</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='suppr_style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Supprimer Client</h1>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <p>
+                <!-- Ajoutez la classe delete pour styliser le bouton de suppression -->
+                <button type="submit" class="delete">
+                    Supprimer
+                </button>
+            </p>
+        </form>
+        {% if current_user.role.name == 'admin' %}
+        <!-- Liens pour l'administrateur -->
+        <a href="{{ url_for('ajout_client') }}">Ajouter un nouveau Client</a><br><br>
+        <a href="{{ url_for('accueil_admin') }}">Retour à la Page d'Accueil</a>
+        {% elif current_user.role.name == 'agent_facturation' %}
+        <!-- Liens pour l'agent de facturation -->
+        <a href="{{ url_for('ajout_client') }}">Ajouter un nouveau Client</a><br><br>
+        <a href="{{ url_for('accueil_agent') }}">Retour à la Page d'Accueil</a>
+        {% endif %}
+    </div>
+</body>
+</html>

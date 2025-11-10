@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='accueil.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="{{ url_for('static', filename='image/ac2i.png') }}" alt="ac2i Logo" class="logo">
+            <h1>Page d'Accueil Administrateurs</h1>
+            <!-- Bouton de déconnexion -->
+            <a href="{{ url_for('logout') }}" class="btn-logout">Déconnexion</a>
+        </header>
+        
+        <section class="dashboard">
+            <div class="dashboard-card">
+                <h2>Ajouter un Rôle</h2>
+                <p>Créez et gérez les rôles dans le système.</p>
+                <a href="{{ url_for('add_role') }}">Ajouter un Role</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Voir tous les Rôles</h2>
+                <p>Consultez la liste complète des rôles.</p>
+                <a href="{{ url_for('roles') }}">Voir tous les Roles</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Ajouter un Utilisateur</h2>
+                <p>Ajoutez de nouveaux utilisateurs au système.</p>
+                <a href="{{ url_for('ajout_user') }}">Ajouter un User</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Voir tous les Utilisateurs</h2>
+                <p>Consultez la liste des utilisateurs enregistrés.</p>
+                <a href="{{ url_for('tous_users') }}">Voir tous les Users</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Ajouter un Prestataire</h2>
+                <p>Ajoutez de nouveaux prestataires.</p>
+                <a href="{{ url_for('ajout_presta') }}">Ajouter un Prestataire</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Voir tous les Prestataires</h2>
+                <p>Consultez la liste complète des prestataires.</p>
+                <a href="{{ url_for('tous_prestataires') }}">Voir tous les Prestataires</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Ajouter un Client</h2>
+                <p>Ajoutez de nouveaux clients.</p>
+                <a href="{{ url_for('ajout_client') }}">Ajouter un Client</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Voir tous les Clients</h2>
+                <p>Consultez la liste des clients enregistrés.</p>
+                <a href="{{ url_for('tous_clients') }}">Voir tous les Clients</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Créer une Facture</h2>
+                <p>Créez de nouvelles factures pour les clients.</p>
+                <a href="{{ url_for('ajout_facture') }}">Créer une Facture</a>
+            </div>
+            <div class="dashboard-card">
+                <h2>Voir toutes les Factures</h2>
+                <p>Consultez toutes les factures générées.</p>
+                <a href="{{ url_for('toutes_factures') }}">Voir toutes les Factures</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
